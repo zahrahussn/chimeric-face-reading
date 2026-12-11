@@ -328,7 +328,7 @@ plotdat<-dlply(efalldat.target, .(angle2), function(plotdat){
           axes=FALSE, xlab="", ylab="", type='b', col="black", bg="grey", lty=2)
      points(c(0,1), ef3lm1$fit[4:3], pch=21, cex=ptcex, type='b')
      axis(side=1, at=c(0, 1), labels=c("LL", "RR"), cex.axis=cexaxis)
-     mtext(side=1, line=3, "First saccade", cex=cexaxislabel)
+     mtext(side=1, line=3, "First fixation", cex=cexaxislabel)
      mtext(side=3, line=2, 'C', adj=-0.05, cex=cexfigurelabel)
     # mtext(side=3, line=2, "Fixation order (LL vs. RR)", cex=cexaxlab)
      abline(h=0.5, lty=3)
@@ -338,7 +338,7 @@ plotdat<-dlply(efalldat.target, .(angle2), function(plotdat){
             pt.bg=c(scales::alpha("white", ptalpha), scales::alpha("grey", ptalpha)),
             pt.cex=cexlegendpoint, cex=cexlegend, bty="n",
             c("LL", "RR"), 
-            title="Last saccade")
+            title="Last fixation")
      
      plotrix::plotCI(c(0,1), ef3lm1$fit[2:1], ui=ef3lm1$upper[2:1], 
              li=ef3lm1$lower[2:1], add=TRUE, sfrac=0, pch=21, pt.bg="grey", scol="black", cex=ptcex)

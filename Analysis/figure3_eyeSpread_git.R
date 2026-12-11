@@ -123,9 +123,9 @@ plotdat<-ddply(eyedatsubset, .(group, aoi), function(plotdat){
   par(xpd=FALSE)
   lines(c(facexlimval, -facexlimval), c(0,0), lty=3, col="darkslategrey")
   lines(c(0,0), c(facexlimval, -facexlimval), lty=3, col="darkslategrey")
-  text(-1, -0.05, "1", col="darkslategrey")
+  text(-1, -0.05, "-1", col="darkslategrey")
   text(1, -0.05, "1", col="darkslategrey")
-  text(0, -2, "2", col="darkslategrey")
+  text(0, -2, "-2", col="darkslategrey")
   text(0, 2, "2", col="darkslategrey")
   if(unique(plotdat$group)=="1. English"){
     mtext(caption, side=3, line=0.5, cex=1.3)
@@ -142,8 +142,7 @@ plotdat<-ddply(eyedatsubset, .(group, aoi), function(plotdat){
     }
     points(plotdat2$fixX, plotdat2$fixY, pch=thispch, col=scales::alpha(plotdat2$col,0.2), cex=0.9)
     cov_matrix <- cov(cbind(plotdat2$fixX, plotdat2$fixY))
-    ellipse_coords <- data.frame(ellipse::ellipse(cov_matrix, centre = c(mean(plotdat2$fixX), mean(plotdat2$fixY)), 
-                                      level = 0.90))
+    ellipse_coords <- data.frame(ellipse::ellipse(cov_matrix, centre = c(mean(plotdat2$fixX), mean(plotdat2$fixY)),level = 0.95))
     lines(ellipse_coords$x, ellipse_coords$y,col=scales::alpha(plotdat2$col,1),lwd=1)
 
   })
@@ -163,7 +162,7 @@ ellipse_areas <- eyedat %>%
   ) %>%
   rowwise() %>%
   mutate(
-    ellipse_area = pi * sqrt(det(cov_matrix)) * sqrt(chi_sq_val)
+    ellipse_area = pi * sqrt(det(cov_matrix)) * chi_sq_val
   ) %>%
   ungroup() %>%
   select(id, aoi, ellipse_area) %>%
@@ -188,10 +187,10 @@ plotdat<-dlply(el, .(aoi), function(plotdat){
     par(mar=c(2, 3, 1, 2))
   }
 
-  yticks<-c(0.2,0.5, 1, 2, 4)
+  yticks<-c(0.1,1,9)
   boxplot(plotdat$ellipse_area~plotdat$group, 
           col=c(scales::alpha(col1,0.7),  scales::alpha(col2, 0.7),  scales::alpha(col3, 0.7)),
-          ann=FALSE, axes=FALSE, ylim=c(0.15, max(yticks)), log="y", staplewex=0.3, notch=FALSE)
+          ann=FALSE, axes=FALSE, ylim=c(0.1, 9), log="y", staplewex=0.3, notch=FALSE)
   axis(side=2, at=yticks, cex.axis=1.2)
   if(unique(plotdat$aoi)=="1. left"){
     mtext(side=2, line=2.5, expression("Ellipse Area (deg"^2*")"))
